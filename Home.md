@@ -1,10 +1,10 @@
 ### Donc au moment j’écris ce truc y’a 5 modules qui sont en développement, petit sommaire :
-	* [Classes_Monstre_Perso_Item_Armes](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
-	* [Fonction_de_sauvegarde](https://github.com/Luclys/Projet-Rpg/wiki#2-fonction-de-sauvegarde)
-	* [Fonction_de_chargement](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
-	* [Fonction_de_menu](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
-	* [Fonction_concernant_le_mode_AVENTURE](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
-	* [Checklist de truc à faire](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
+*    [Classes_Monstre_Perso_Item_Armes](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
+*    [Fonction_de_sauvegarde](https://github.com/Luclys/Projet-Rpg/wiki#2-fonction-de-sauvegarde)
+*    [Fonction_de_chargement](https://github.com/Luclys/Projet-Rpg/wiki#3-fonctions-de-chargements)
+*    [Fonction_de_menu](https://github.com/Luclys/Projet-Rpg/wiki#4-fonctions-de-menu)
+*    [Fonction_concernant_le_mode_AVENTURE](https://github.com/Luclys/Projet-Rpg/wiki#5-concernant-le-mode-aventure)
+*    [Checklist de truc à faire](https://github.com/Luclys/Projet-Rpg/wiki#6-checklist)
 
 
 ***
@@ -29,7 +29,7 @@ donc en gros ça donne ça :
 Il y a donc 4 classes, voici leurs détails.
 
 
-##### a) Perso : 
+    a) Perso : 
 Dedans il y’a des méthodes pour 
 * 	Créer un perso
 * 	Voir l’inventaire
@@ -48,7 +48,7 @@ Vous vous demandez comment on utilise toutes ces superbes méthodes, c’est tr�
 * **Voir l’inventaire :**  Faut juste appliquer la méthode `show_inventory()` sur un perso et ça fait un joli affichage
 * **Voir l’équipement :**  Faut juste appliquer la méthode `show_equippement()` sur un perso et ça fait un joli affichage
 * **Voir des info banales de son perso:** Faut le faire sur un perso « fini », qui contient des stats et nom de classe, la méthode c’est `show()`.
-* **Créer les stats de son perso :** une fois que le perso est créé on le complète avec la méthode **def_stats**(qui contient les valeurs (en entiers) qui iront dans le dico stat)
+* **Créer les stats de son perso :** une fois que le perso est créé on le complète avec la méthode `def_stats(qui contient les valeurs (en entiers) qui iront dans le dico stat)`
 * **Nommer la classe de son perso :** faut juste utiliser `def_classe(nom de la classe)`.
 * **Se déséquiper :** `desequip(arme) `ça va prendre l’arme et l’enlever de la partie équipement pour la placer dans l’inventaire, ça libère les mains qui étaient prises.
 * **S’équiper :** `equip(arme)` ça prend un objet de l’inventaire et ça le met dans la partie équipement si le joueur a encore des mains libres
@@ -60,50 +60,51 @@ Eheh on a déjà pas mal bossé sur une seule classe, et il en reste encore 3 c:
 	b) Consommable : 
 Petite parenthèse un consommable « fini » ça va contenir plein de valeurs : 
 
-Nom = Le nom...
-Cout = son prix en boutique et son prix de revente (la moitié du prix en boutique, donc cout/2)
-Description = Si on veut faire des easter eggs t’as vu, plus généralement ça dit que la potion rouge 	et bah elle te donne +2 en charisme et la puissance d’un taureau.
-Applications = C’est la partie technique de la potion : c’est un dico, qui contient les stats qui vont 	être changées et COMMENT elles vont l’êtres si l’item est utilisé, exemple, une potion 	rouge ça donnerait application = {charisme : 2, puissance : Taureau} #alors oui taureau ne 	veut rien dire, et il n’y a pas de stats puissance mais c’est un exemple.
+* Nom = Le nom...
+* Cout = son prix en boutique et son prix de revente (la moitié du prix en boutique, donc cout/2)
+* Description = Si on veut faire des easter eggs t’as vu, plus généralement ça dit que la potion rouge 	et bah elle te donne +2 en charisme et la puissance d’un taureau.
+* Applications = C’est la partie technique de la potion : c’est un dico, qui contient les stats qui vont 	être changées et COMMENT elles vont l’êtres si l’item est utilisé, exemple, une potion rouge ça donnerait `application = {charisme : 2, puissance : Taureau}`
+> #alors oui taureau ne veut rien dire, et il n’y a pas de stats puissance mais c’est un exemple.
 
 Avec tout ce que contient le module on peut faire ça : 
-		-Créer un item 
-		-Utiliser un item 
-		-Voir les détails d’un item
-		-Voir d’une façon spéciale un item (c’est pas du tout pour les joueurs;) )
-		-Créer un item avec une fonction
-	Bon ça va aller plus vite que là haut, mais je vais quand même expliquer : 
-		-Créer un item : faut juste taper a = Consommable(nom,cout,description,application)
+* Créer un item 
+* Utiliser un item 
+* Voir les détails d’un item
+* Voir d’une façon spéciale un item (c’est pas du tout pour les joueurs;)
+* Créer un item avec une fonction
 
-		-Utiliser un item : C’est une méthode qu’on applique à un item et ou l’on entre en 			paramètre le perso : utiliser(perso) 
+Bon ça va aller plus vite que là haut, mais je vais quand même expliquer : 
 
-		-Voir les détails d’un item : Comme pour Perso, la méthode c’est show()
+* **Créer un item :** faut juste taper `a = Consommable(nom,cout,description,application)`.
+* **Utiliser un item :** C’est une méthode qu’on applique à un item et ou l’on entre en paramètre le perso : `utiliser(perso)`.
+* **Voir les détails d’un item :** Comme pour Perso, la méthode c’est `show()`.
+* **Voir d’une façon spéciale un item :** on applique `spécialshow()` sur l’item ciblé et ça renvoi un truc spécial parce que ça sert à enregistrer l’item (donc on s’en fout au niveau gameplay c’est plus technique).
+* **Créer un item avec une fonction :** Pareil que précedemment c’est purement technique et ça a servit à contrecarrer un vieux bug des familles (ou des mifa pour certains), c’est une fonction à part entière (PAS UNE METHODE) et elle s’utilise comme ça : `create_item(nom,cout,description,application)` (en gros elle refait ce que fait le __init_)
 
-		-Voir d’une façon spéciale un item : on applique spécialshow() sur l’item ciblé et ça 			renvoi un truc spécial parce que ça sert à enregistrer l’item (donc on s’en fout 			au niveau gameplay c’est plus technique)
+	c) Les Armes : 
 
-		-Créer un item avec une fonction : Pareil que précedemment c’est purement 				technique et ça a servit à contrecarrer un vieux bug des familles (ou des mif 			pour certains), c’est une fonction à part entière (PAS UNE METHODE) et 			elle s’utilise comme ça : create_item(nom,cout,description,application) (en 			gros elle refait ce que fait le __init_₎
+On passe à l’avant dernier : Les armes
+Une arme ça possède des caractéristiques sympas voici :
+* Nom = Déjà vu.
+* Coût = Déjà vu.
+* Description = Déjà vu mais là il peut contenir l’effet, genre empoisonne durant 5 tours.
+* Stats = Un peu spéciales elles sont sous la forme : Dégâts, Usure, Mains : 
+ 	Dégâts → Combien l’arme inflige de dégâts BRUTES à un ennemi
+ 	Usure → Combien de fois peut on encore utiliser l’arme : chaque coup porté confère -1 à usure
+ 	Mains → Le nombre de mains que prend l’arme...
 
-On passe à l’avant dernier : Les armes
-Une arme ça possède des caractéristiques sympas voici : 
-Nom = Déjà vu
-Cout = Déjà vu
-Description = Déjà vu mais là il peut contenir l’effet, genre empoisonne durant 5 tours.
-Stats = Un peu spéciales elles sont sous la forme : Dégâts, Usure, Mains : 
-Dégâts → Combien l’arme inflige de dégâts BRUTES à un ennemi
-Usure → Combien de fois peut on encore utiliser l’arme : chaque coup porté confère -1 à usure
-Mains → Le nombre de mains que prend l’arme...
+Cette classe hérite de la classe `Consommable`, on peut alors utiliser ses méthodes en plus.
+c’est comme les objets, du coup c’est chouette, voici les méthodes :
+* Créer une arme
+* Voir les caractéristiques d’une arme
 
-	c) Les Armes : c’est comme les objets, du coup c’est chouette, voici les méthodes :
-		-Créer une arme
-		-Voir les caractéristiques d’une arme
+Niveau utilisation ça nous donne : 
+* **Créer une arme :** Comme toujours suffit de créer l’objet vu que tout est dans l’__init__ donc on fait comme ça `x = Armes(nom,cout,description,stats)`.
+* **Voir les caractéristiques d’une arme :** comme d’hab, on utilise `show()`.
 
-	Niveau utilisation ça nous donne : 
-		-Créer une arme : Comme toujours suffit de créer l’objet vu que tout est dans 				l’__init__ donc on fait comme ça x = Armes(nom,cout,description,stats).
+Alors c’est vrai que ça fait peu, mais comme 
 
-		-Voir les caractéristiques d’une arme : comme d’hab, on utilise show().
-
-	Alors c’est vrai que ça fait peu, mais comme cette classe hérite de Consommable, on peut 	faire tout ce que l’on peut faire avec un consommable.
-
-Et enfin, les monstres : 
+    d) Les monstres : 
 Niveau caractéristique on a ça
 Nom = Son nom...
 Niveau = Son niveau...
