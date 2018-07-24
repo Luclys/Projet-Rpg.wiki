@@ -1,10 +1,10 @@
 ### Donc au moment j’écris ce truc y’a 5 modules qui sont en développement, petit sommaire :
-	* Classes_Monstre_Perso_Item_Armes
-	* Fonction_de_sauvegarde
-	* Fonction_de_chargement
-	* Fonction_de_menu
-	* Fonction_concernant_le_mode_AVENTURE
-	* Checklist de truc à faire
+	* [Classes_Monstre_Perso_Item_Armes](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
+	* [Fonction_de_sauvegarde](https://github.com/Luclys/Projet-Rpg/wiki#2-fonction-de-sauvegarde)
+	* [Fonction_de_chargement](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
+	* [Fonction_de_menu](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
+	* [Fonction_concernant_le_mode_AVENTURE](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
+	* [Checklist de truc à faire](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
 
 
 ***
@@ -126,7 +126,7 @@ Voilà donc On en a finit pour la partie 1) Classes Perso,Monstres,Armes,Conso
 On passe à La 2 : La sauvegarde
 
 
-#### 2) FONCTION DE SAUVEGARDE
+#### 2) Fonctions de Sauvegardes.
 
 Rassurez vous, cette partie est surtout technique et pas vraiment catalogue comme celle d’avant.
 Donc déjà je vais vous expliquer comment on sauvegarde, l’idée générale quoi : 
@@ -151,16 +151,16 @@ Et dans notre cas ça donne ça permet d’enregistrer l’inventaire, les stats
 L’inventaire c’est un peu spécial, vu que les consommables et les armes sont des objets un peu spéciaux il a fallut parser 2 fois, c’est pour qu’il y’a la méthode specialshow().
 Ah et dernière précision les chiffres seront des caractères c’est pour ça que des fois y’a des trucs genre int(L[0]) dans le code. Voilà.
 
-Les Fonctions de chargement.
+#### 3) Fonctions de Chargements.
 C’est très facile à immaginer c’est comme les jeux pour bébé, tu donne un carré à la machine, et tu lui dis ‘ça, c’est un carré’ et là machine elle va le placer dans le trou en forme de carré.
 Voilà j’ai tout dis. Vraiment tout. Si ce n’est que là on a pas seulement un carré et un triangle mais des stats, un inventaire et tout ça.
 Aussi, on ne sauvegarde pas l’inventaire, mais on le réajoute à chaques fois : on enregistre les items et le nombre de fois où ils sont présents dans l’inventaire et au chargement on fait perso.addToInventory(item,nombre) pour chaque item.
 Ça a été très chiant à faire mais c’est pas très compliqué à comprendre x)
 
-Les fonctions menu
+#### 4) Fonctions de Menu.
 C’est pas encore fait, mais ça permettra de consulter les stats du perso, son inventaire ou ce genre de bails (ou aussi d’aller voir le marchand)
 
-Concernant le mode AVENTURE
+#### 5) Concernant le mode AVENTURE
 Ça vient d’être crée et ça va utiliser tout ce qui a été vu précedemment pour organiser le jeu. En gros, cette fonction c’est le jeu en lui même, le reste c’est ce sur quoi il se base.
 L’idée c’est d’organiser le jeu de sorte à ce que le joueur ait des choix et n’ait rien à taper dans la consoles qui pourrait péter le jeu, genre il peut pas changer ses stats quoi. Les seuls moments dans lesquels il aura accès à la console ce sera à travers des inputs, donc pas de danger niveau cheats ^^
 
