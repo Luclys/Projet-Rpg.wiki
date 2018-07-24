@@ -21,12 +21,12 @@ on a certains héritages entre les classes pour corriger des bugs (par exemple u
 ce qui fait qu’on peut utiliser certaines méthodes sur certaines classes du coup je préviens ici parce que ça peut peut être faire de la merde (genre imagine tu missclick et ton perso boit sa hache ou s’équipe avec une potion de soin au niveau des bottes)
 donc en gros ça donne ça :
 
-1. PERSO → c’est la classe mère, du coup on va dire qu’elle hérite de rien (pour l’instant)
-1. CONSOMMABLE() → Perso
-1. ARMES() → Consommable → Perso
-1. MONSTRES() → indéterminé, sais pas si il faut qu’on le fasse hériter ou pas.
+		PERSO → c’est la classe mère, du coup on va dire qu’elle hérite de rien (pour l’instant)
+		CONSOMMABLE() → Perso
+		ARMES() → Consommable → Perso
+		MONSTRES() → indéterminé, sais pas si il faut qu’on le fasse hériter ou pas.
 
-Il y a donc 4 classes, voici leurs détails.
+Il y a donc 4 classes, voici un petit sommaire.
 1. [Perso](https://github.com/Luclys/Projet-Rpg/wiki#a-perso)
 1. [Comsommable](https://github.com/Luclys/Projet-Rpg/wiki#b-consommable)
 1. [Armes](https://github.com/Luclys/Projet-Rpg/wiki#c-armes)
@@ -35,16 +35,17 @@ Il y a donc 4 classes, voici leurs détails.
 
 ##### a) Perso : 
 Dedans il y’a des méthodes pour 
-* 	Créer un perso
-* 	Voir l’inventaire
-* 	Voir l’équipement
-* 	Voir des info banales de son perso (stats,classe,niveau,xp,$$ ,etc...)
-* 	Créer les stats de son perso
-* 	Nommer la classe de son perso
-* 	Se déséquiper
-* 	S’équiper
-* 	Jeter un item
-* 	Ajouter un item à l’inventaire
+
+		- Créer un perso
+		- Voir l’inventaire
+		- Voir l’équipement
+		- Voir des info banales de son perso (stats,classe,niveau,xp,$$ ,etc...)
+		- Créer les stats de son perso
+		- Nommer la classe de son perso
+		- Se déséquiper
+		- S’équiper
+		- Jeter un item
+		- Ajouter un item à l’inventaire
 
 Vous vous demandez comment on utilise toutes ces superbes méthodes, c’est très simple :
  
@@ -67,15 +68,16 @@ Petite parenthèse un consommable « fini » ça va contenir plein de valeurs�
 * Nom = Le nom...
 * Cout = son prix en boutique et son prix de revente (la moitié du prix en boutique, donc cout/2)
 * Description = Si on veut faire des easter eggs t’as vu, plus généralement ça dit que la potion rouge 	et bah elle te donne +2 en charisme et la puissance d’un taureau.
-* Applications = C’est la partie technique de la potion : c’est un dico, qui contient les stats qui vont 	être changées et COMMENT elles vont l’êtres si l’item est utilisé, exemple, une potion rouge ça donnerait `application = {charisme : 2, puissance : Taureau}`
+* Applications = C’est la partie technique de la potion : c’est un dico, qui contient les stats qui vont être changées et COMMENT elles vont l’êtres si l’item est utilisé, exemple, une potion rouge ça donnerait `application = {charisme : 2, puissance : Taureau}`
 > #alors oui taureau ne veut rien dire, et il n’y a pas de stats puissance mais c’est un exemple.
 
 Avec tout ce que contient le module on peut faire ça : 
-* Créer un item 
-* Utiliser un item 
-* Voir les détails d’un item
-* Voir d’une façon spéciale un item (c’est pas du tout pour les joueurs;)
-* Créer un item avec une fonction
+
+		- Créer un item 
+		- Utiliser un item 
+		- Voir les détails d’un item
+		- Voir d’une façon spéciale un item (c’est pas du tout pour les joueurs;)
+		- Créer un item avec une fonction
 
 Bon ça va aller plus vite que là haut, mais je vais quand même expliquer : 
 
@@ -100,8 +102,9 @@ Une arme ça possède des caractéristiques sympas voici :
 
 Cette classe hérite de la classe `Consommable`, on peut alors utiliser ses méthodes en plus.
 c’est comme les objets, du coup c’est chouette, voici les méthodes :
-* Créer une arme
-* Voir les caractéristiques d’une arme
+
+		- Créer une arme
+		- Voir les caractéristiques d’une arme
 
 Niveau utilisation ça nous donne : 
 * **Créer une arme :** Comme toujours suffit de créer l’objet vu que tout est dans l’__init__ donc on fait comme ça `x = Armes(nom,cout,description,stats)`.
@@ -117,12 +120,13 @@ Niveau caractéristique on a ça
 * Rareté = Ça influe directement sur le loot et les stats du monstres : plus il est rare plus il est fort
 
 Ce que l’on peut faire :
-* Créer un monstre (j’explique même pas c’est pareil que les 3 dernières fois)
-* Lui donner des stats
-* Lui attribuer une rareté
+
+		- Créer un monstre (j’explique même pas c’est pareil que les 3 dernières fois)
+		- Lui donner des stats
+		- Lui attribuer une rareté
 
 ça marche comme ça : 
-* Lui donner des stats : On utilise > def_stats(vie,force,agilité).
+* Lui donner des stats : On utilise `def_stats(vie,force,agilité)`.
 * Lui attribuer une rareté : ça se passe lors de la création de l’instance `(objet de la classe)`, sa rareté dépends de la fonction `Raritas()` qui fait des pourcentages.
 
 		On note : 
@@ -155,29 +159,40 @@ Ce que l’on va faire c’est que l’on transformer ça en BLOC de texte et ap
 
 		split('Bob%Pyromane%12') → → → [‘Bob’,’Pyromane’,’12’]
 
-Exemple : On veut enregistrer un nom, une adresse et un code postal dans un fichier, si on les enregistre sans parser ça va donner ça :
-«Petit64chemindesoliviers06000 »
+Exemple : On veut enregistrer un nom, une adresse et un code postal dans un fichier, si on les enregistre sans parser ça va donner ça :  
+
+		«Petit64chemindesoliviers06000 »
+
 On est d’accord que c’est de la merde
-alors que ça 
-L = [‘Petit’,’chemindesoliviers’,’0600’]
+
+alors que ça :
+
+		L = [‘Petit’,’chemindesoliviers’,’0600’]
+
 C’est beaucoup plus utilisable.
+
 Mais l’adresse est pas super bien écrite. C’est pour ça qu’on utilise plusieurs fichiers parce que comme ça on peut faire ça :
-Lnom = [‘Petit’,’chemindesoliviers’,’0600’]
-Ladresse = [’chemin’,’des’,’oliviers’]
-Lcodepostal = [’0600’]
+
+		Lnom = [‘Petit’,’chemindesoliviers’,’0600’]
+		Ladresse = [’chemin’,’des’,’oliviers’]
+		Lcodepostal = [’0600’]
+
 Et ça c’est beaucoup beaucoup plus lisible.
+
 Et dans notre cas ça donne ça permet d’enregistrer l’inventaire, les stats, et le perso en lui même. 
 L’inventaire c’est un peu spécial, vu que les consommables et les armes sont des objets un peu spéciaux il a fallut parser 2 fois, c’est pour qu’il y’a la méthode `specialshow()`.
 
-Ah et dernière précision les chiffres seront des caractères c’est pour ça que des fois y’a des trucs genre int(L[0]) dans le code. Voilà.
+Ah et dernière précision les chiffres seront des caractères c’est pour ça que des fois y’a des trucs genre `int(L[0])` dans le code. Voilà.
 
 ***
 
 #### 3) Fonctions de Chargements.
 C’est très facile à immaginer c’est comme les jeux pour bébé, tu donne un carré à la machine, et tu lui dis ‘ça, c’est un carré’ et là machine elle va le placer dans le trou en forme de carré.
 Voilà j’ai tout dis. Vraiment tout. Si ce n’est que là on a pas seulement un carré et un triangle mais des stats, un inventaire et tout ça.
-Aussi, on ne sauvegarde pas l’inventaire, mais on le réajoute à chaques fois : on enregistre les items et le nombre de fois où ils sont présents dans l’inventaire et au chargement on fait perso.addToInventory(item,nombre) pour chaque item.
-Ça a été très chiant à faire mais c’est pas très compliqué à comprendre x)
+
+Aussi, on ne sauvegarde pas l’inventaire, mais on le réajoute à chaques fois : on enregistre les items et le nombre de fois où ils sont présents dans l’inventaire et au chargement on fait `perso.addToInventory(item,nombre)` pour chaque item.
+
+> Ça a été très chiant à faire mais c’est pas très compliqué à comprendre x)
 
 ***
 
@@ -187,25 +202,32 @@ C’est pas encore fait, mais ça permettra de consulter les stats du perso, son
 ***
 
 #### 5) Concernant le mode AVENTURE
-Ça vient d’être crée et ça va utiliser tout ce qui a été vu précedemment pour organiser le jeu. En gros, cette fonction c’est le jeu en lui même, le reste c’est ce sur quoi il se base.
+
+Ça vient d’être crée et ça va utiliser tout ce qui a été vu précedemment pour organiser le jeu.
+En gros, cette fonction c’est le jeu en lui même, le reste c’est ce sur quoi il se base.
+
 L’idée c’est d’organiser le jeu de sorte à ce que le joueur ait des choix et n’ait rien à taper dans la consoles qui pourrait péter le jeu, genre il peut pas changer ses stats quoi. Les seuls moments dans lesquels il aura accès à la console ce sera à travers des inputs, donc pas de danger niveau cheats ^^
 
 ***
 
 #### 6) Checklist
 TRUCS QU’ON A FAITS : 
--Définir les classes de : 
-	-Perso
-	-Monstres
-	-Consommables
-	-Armes
--Un système de sauvegarde opérationnel
--Un système de chargement opérationnel
+* Définir les classes de : 
+
+		- Perso
+		- Monstres
+		- Consommables
+		- Armes
+
+* Un système de sauvegarde opérationnel
+* Un système de chargement opérationnel
+
 > Ça semble pas beaucoup mais c’est vraiment gros et ça permet d’avancer directement vers la partie la plus intéressante : LE JEU ahah
 
 Et pour donner un peu de challenge ou de travail, voilà tout ce qui est encore à faire.
 
-CHEKLIST DES TRUCS À FAIRE ET QUI SONT PAS ENCORE FAITS (sans ordre de priorité)
+**CHEKLIST DES TRUCS À FAIRE ET QUI SONT PAS ENCORE FAITS (sans ordre de priorité)**
+
 * Des équipements, style bouclier, plastron etc.… donc créer des parties du corps sur le perso
 * La partie Pvp
 * La partie Du Marchand → vente et revente
