@@ -212,7 +212,7 @@ L’idée c’est d’organiser le jeu de sorte à ce que le joueur ait des choi
 
 #### 6) Checklist
 
-/!\La checklist se trouve maintenant au lien: [https://github.com/Luclys/Projet-Rpg/projects/2](https://github.com/Luclys/Projet-Rpg/projects/2)
+**La checklist se trouve maintenant au lien: <https://github.com/Luclys/Projet-Rpg/projects/2>**
 
 TRUCS QU’ON A FAITS : 
 * Définir les classes de : 
