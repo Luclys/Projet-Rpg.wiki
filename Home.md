@@ -9,8 +9,8 @@
 
 ***
 
-Du coup bah je vais expliquer ce qu’elles font et ce que l’on peut faire avec dans ce doc.
-On commence avec les classes : 
+Du coup bah je vais expliquer ce qu’ils font et ce que l’on peut faire avec dans ce doc.
+On commence avec les 4 classes : 
 
 #### 1) Classes_Monstre_Perso_Item_Armes :
 
@@ -27,6 +27,10 @@ donc en gros ça donne ça :
 1. MONSTRES() → indéterminé, sais pas si il faut qu’on le fasse hériter ou pas.
 
 Il y a donc 4 classes, voici leurs détails.
+1. [Perso](https://github.com/Luclys/Projet-Rpg/wiki#a-perso)
+1. [Comsommable](https://github.com/Luclys/Projet-Rpg/wiki#b-consommable)
+1. [Armes](https://github.com/Luclys/Projet-Rpg/wiki#c-armes)
+1. [monstres](https://github.com/Luclys/Projet-Rpg/wiki#d-monstres)
 
 
 ##### a) Perso : 
@@ -81,7 +85,7 @@ Bon ça va aller plus vite que là haut, mais je vais quand même expliquer :
 * **Voir d’une façon spéciale un item :** on applique `spécialshow()` sur l’item ciblé et ça renvoi un truc spécial parce que ça sert à enregistrer l’item (donc on s’en fout au niveau gameplay c’est plus technique).
 * **Créer un item avec une fonction :** Pareil que précedemment c’est purement technique et ça a servit à contrecarrer un vieux bug des familles (ou des mifa pour certains), c’est une fonction à part entière (PAS UNE METHODE) et elle s’utilise comme ça : `create_item(nom,cout,description,application)` (en gros elle refait ce que fait le __init_)
 
-##### c) Les Armes : 
+##### c) Armes : 
 
 On passe à l’avant dernier : Les armes
 Une arme ça possède des caractéristiques sympas voici :
@@ -104,7 +108,7 @@ Niveau utilisation ça nous donne :
 
 Alors c’est vrai que ça fait peu, mais comme 
 
-##### d) Les monstres : 
+##### d) Monstres : 
 Niveau caractéristique on a ça
 Nom = Son nom...
 Niveau = Son niveau...
