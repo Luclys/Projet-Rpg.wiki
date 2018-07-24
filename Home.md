@@ -1,6 +1,6 @@
 ### Donc au moment j’écris ce truc y’a 5 modules qui sont en développement, petit sommaire :
 *    [Classes_Monstre_Perso_Item_Armes](https://github.com/Luclys/Projet-Rpg/wiki#1-classes_monstre_perso_item_armes)
-*    [Fonction_de_sauvegarde](https://github.com/Luclys/Projet-Rpg/wiki#2-fonction-de-sauvegarde)
+*    [Fonction_de_sauvegardes](https://github.com/Luclys/Projet-Rpg/wiki#2-fonctions-de-sauvegardes)
 *    [Fonction_de_chargement](https://github.com/Luclys/Projet-Rpg/wiki#3-fonctions-de-chargements)
 *    [Fonction_de_menu](https://github.com/Luclys/Projet-Rpg/wiki#4-fonctions-de-menu)
 *    [Fonction_concernant_le_mode_AVENTURE](https://github.com/Luclys/Projet-Rpg/wiki#5-concernant-le-mode-aventure)
@@ -21,15 +21,15 @@ on a certains héritages entre les classes pour corriger des bugs (par exemple u
 ce qui fait qu’on peut utiliser certaines méthodes sur certaines classes du coup je préviens ici parce que ça peut peut être faire de la merde (genre imagine tu missclick et ton perso boit sa hache ou s’équipe avec une potion de soin au niveau des bottes)
 donc en gros ça donne ça :
 
-1.  	PERSO → c’est la classe mère, du coup on va dire qu’elle hérite de rien (pour l’instant)
-1.  	CONSOMMABLE() → Perso
-1.  	ARMES() → Consommable → Perso
-1.  	MONSTRES() → indéterminé, sais pas si il faut qu’on le fasse hériter ou pas.
+1. PERSO → c’est la classe mère, du coup on va dire qu’elle hérite de rien (pour l’instant)
+1. CONSOMMABLE() → Perso
+1. ARMES() → Consommable → Perso
+1. MONSTRES() → indéterminé, sais pas si il faut qu’on le fasse hériter ou pas.
 
 Il y a donc 4 classes, voici leurs détails.
 
 
-    a) Perso : 
+##### a) Perso : 
 Dedans il y’a des méthodes pour 
 * 	Créer un perso
 * 	Voir l’inventaire
@@ -57,7 +57,7 @@ Vous vous demandez comment on utilise toutes ces superbes méthodes, c’est tr�
 
 Eheh on a déjà pas mal bossé sur une seule classe, et il en reste encore 3 c:
 
-	b) Consommable : 
+##### b) Consommable : 
 Petite parenthèse un consommable « fini » ça va contenir plein de valeurs : 
 
 * Nom = Le nom...
@@ -81,7 +81,7 @@ Bon ça va aller plus vite que là haut, mais je vais quand même expliquer :
 * **Voir d’une façon spéciale un item :** on applique `spécialshow()` sur l’item ciblé et ça renvoi un truc spécial parce que ça sert à enregistrer l’item (donc on s’en fout au niveau gameplay c’est plus technique).
 * **Créer un item avec une fonction :** Pareil que précedemment c’est purement technique et ça a servit à contrecarrer un vieux bug des familles (ou des mifa pour certains), c’est une fonction à part entière (PAS UNE METHODE) et elle s’utilise comme ça : `create_item(nom,cout,description,application)` (en gros elle refait ce que fait le __init_)
 
-	c) Les Armes : 
+##### c) Les Armes : 
 
 On passe à l’avant dernier : Les armes
 Une arme ça possède des caractéristiques sympas voici :
@@ -104,7 +104,7 @@ Niveau utilisation ça nous donne :
 
 Alors c’est vrai que ça fait peu, mais comme 
 
-    d) Les monstres : 
+##### d) Les monstres : 
 Niveau caractéristique on a ça
 Nom = Son nom...
 Niveau = Son niveau...
@@ -167,7 +167,7 @@ L’idée c’est d’organiser le jeu de sorte à ce que le joueur ait des choi
 
 
 
-
+#### 6) Checklist
 TRUCS QU’ON A FAITS : 
 -Définir les classes de : 
 	-Perso
@@ -176,17 +176,17 @@ TRUCS QU’ON A FAITS :
 	-Armes
 -Un système de sauvegarde opérationnel
 -Un système de chargement opérationnel
-Ça semble pas beaucoup mais c’est vraiment gros et ça permet d’avancer directement vers la partie la plus intéressante : LE JEU ahah
+> Ça semble pas beaucoup mais c’est vraiment gros et ça permet d’avancer directement vers la partie la plus intéressante : LE JEU ahah
 
 Et pour donner un peu de challenge ou de travail, voilà tout ce qui est encore à faire.
 
 CHEKLIST DES TRUCS À FAIRE ET QUI SONT PAS ENCORE FAITS (sans ordre de priorité)
-Des équipements, style bouclier, plastron etc.… donc créer des parties du corps sur le perso
-La partie Pvp
-La partie Du Marchand → vente et revente
-UNE HISTOIRE, IL FAUT UNE HISTOIRE, UNE TRAME SCENARISTIQUE DIGNE D’HOLLYWOOD
-La partie succès et donc les défis aux joueurs
-Des easter eggs 
-Un mode combat structuré : on progresse dans le donjon et au bout d’un moment on tombe contre un boss
-Créer des boss (ce sera une classe qui sera un croisement entre monstre et perso)
-Créer des items de rareté différente, pour pouvoir être lootés.
+* Des équipements, style bouclier, plastron etc.… donc créer des parties du corps sur le perso
+* La partie Pvp
+* La partie Du Marchand → vente et revente
+* UNE HISTOIRE, IL FAUT UNE HISTOIRE, UNE TRAME SCENARISTIQUE DIGNE D’HOLLYWOOD
+* La partie succès et donc les défis aux joueurs
+* Des easter eggs 
+* Un mode combat structuré : on progresse dans le donjon et au bout d’un moment on tombe contre un boss
+* Créer des boss (ce sera une classe qui sera un croisement entre monstre et perso)
+* Créer des items de rareté différente, pour pouvoir être lootés.
